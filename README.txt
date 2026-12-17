@@ -47,8 +47,7 @@ NOTES
     spelling stays empty; allow the file and restart the app.
 
 CREDITS
-  Walloon voice:     Pipe1213/VITS_Walloon_Graphemes (Hugging Face; licence not
-                     stated - ask the author before public use)
+  Walloon voice:     Pipe1213/VITS_Walloon_Graphemes (Hugging Face)
   Sound rules:       gp-wa grapheme-to-phoneme rules by Philippe Boula de Mareuil
   Biers spelling:    Kelly Biers & Ellen Osterhaus, "Notes from the Field:
                      Wisconsin Walloon Documentation and Orthography" (2021)
