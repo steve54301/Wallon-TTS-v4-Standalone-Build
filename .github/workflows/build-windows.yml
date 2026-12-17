@@ -1,0 +1,31 @@
+# Optional: build the Windows app in the cloud with GitHub Actions.
+# Push this folder to a GitHub repository, open the "Actions" tab and run "Build Windows app".
+# The result includes the Walloon voice, so it works offline straight away.
+name: Build Windows app
+on: workflow_dispatch
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install scipy numpy unidecode phonemizer inflect huggingface_hub pyinstaller
+      - name: Package
+        shell: cmd
+        run: |
+          pyinstaller --noconfirm --clean WallonTTS.spec
+          xcopy /e /i /y tools dist\WallonTTS\tools
+          copy README.txt dist\WallonTTS\
+          set WALLOON_MODELS=%CD%\dist\WallonTTS\models
+          python setup_models.py
+          dist\WallonTTS\wallon-speak.exe "vatche" -o test.wav
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WallonTTS-windows
+          path: dist/WallonTTS
